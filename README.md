@@ -124,6 +124,24 @@ Password: admin123
 - **GitHub Repository Link:**
 - **Live Site Link:**
 
----
+---Q,Anser
+1.Ans:
+var: It can be re-declared and updated. Due to "hoisting," it can sometimes lead to bugs.
 
+let: Introduced in ES6, it is block-scoped (lives only within {}). It can be updated but cannot be re-declared within the same scope.
 
+const: Also block-scoped, but it is used for variables that should not change. 
+2.ans;
+It is commonly used to copy arrays/objects or to merge them without mutating the original data.
+3.Ans;
+forEach(): Iterates through an array and executes a function for each element. It does not return a new array. Use it for simple loops.
+
+map(): Iterates through an array and returns a new array containing the results of calling a function on every element. Ideal for data transformation.
+
+filter(): Checks every element against a specific condition and returns a new array containing only the elements that pass that condition.
+4.ans;An arrow function is a more concise way to write function expressions in JavaScript. It uses the => syntax.
+5.Ans;Template literals are a way to work with strings using backticks (`) instead of single or double quotes.
+
+They allow for string interpolation, where you can embed variables directly using ${variable}.
+
+They also support multi-line strings without needing special escape characters like \n.
