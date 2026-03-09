@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> GitHub Issues Tracker</title>
+
+
+<!-- tailwind & daisy -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- navbar -->
+<nav class="navbar bg-base-100 shadow-md px-4 md:px-12 flex-wrap gap-4">
+    <div class="flex-1">
+        <a class="text-xl font-bold flex items-center gap-2">
+            <img src="./assets/github-logo.png" class="w-8" alt="logo">GitHub Issues Tracker</a>
+    </div>
+    <div class="flex gap-2">
+       
+<!-- daisy  -->
+    <label class="input">
+  <svg class="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <g
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      stroke-width="2.5"
+      fill="none"
+      stroke="currentColor"
+    >
+      <circle cx="11" cy="11" r="8"></circle>
+      <path d="m21 21-4.3-4.3"></path>
+    </g>
+  </svg>
+  <input id="search" type="text" placeholder="Search issues..." />
+</label>
+
+    <button id="Search-btn" class="btn btn-primary">New Issue</button>
+
+    </div>
+</nav>
+<!--  main container  -->
+ <main class="max-w-7xl mx-auto p-6 flex flex-col  md:flex-row gap-6">
+    <div class=" flex flex-col gap-2  bg-base-100 shadow-md px-4 md:w-1/4 rounded-lg h-fit">
+    <button onclick="filterIssues('all')" class="btn btn-primary border-b-2 border-indigo-600 font-medium">All</button>
+            <button onclick="filterIssues('open')" class="btn btn-primary text-black hover:bg-white transition ">Open</button>
+            <button onclick="filterIssues('closed')" class="btn btn-primary text-black hover:bg-white transition">Closed</button>
+    </div>
+
+       <div class="shadow-md px-4 md:px-12  ">
+
+         <div class="flex justify-between items-center mb-6 text-sm text-gray-600">
+           <div class="flex gap-4">
+            <img src="./assets/Aperture.png" alt="">
+            <div>
+                <h2 class="font-bold"><span id="total-count">0</span> Issues</h2>
+            <p>Track and manage your project issues</p>
+            </div>
+           </div>
+            <div class="flex flex-col gap-4">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-green-500"></span> Open</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-purple-500"></span> Closed</span>
+            </div>
+                            
+        </div>
+       <div id="issues-container" class=" w-full md:w-3/4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            </div>
+        </main>
+
+
+   <div id="issue-modal" class="fixed inset-0 backdrop-blur-sm bg-white/30 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl max-w-2xl w-full p-8 shadow-2xl relative">
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+            <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+
+        <div id="modal-content">
+            </div>
+        
+        <div class="mt-8 flex justify-end">
+            <button onclick="closeModal()" class="btn btn-primary px-8">Close</button>
+        </div>
+    </div>
+</div>     
+        
+
+
+   
+
+    <script src="script.js/issues.js"></script>
+</body>
+</html>
